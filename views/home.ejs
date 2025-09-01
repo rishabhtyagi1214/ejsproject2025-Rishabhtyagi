@@ -1,0 +1,84 @@
+<%- include('./base/header.ejs')%>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <!-- Box -->
+      <div class="card shadow-lg p-4 rounded-4">
+        <div class="row align-items-center">
+
+          <!-- Left Column (Forms) -->
+          <div class="col-md-6">
+            <!-- Login Header -->
+            <div id="form-title" class="text-center bg-primary text-white p-2 rounded mb-3">
+              <h1>Login Form</h1>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" action="/login" method="post">
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="text" class="form-control" name="email" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" name="password" required>
+              </div>
+              <div class="d-grid gap-2">
+                <input type="submit" value="Login" class="btn btn-primary">
+                <button type="button" id="showSignup" class="btn btn-danger">Sign Up</button>
+              </div>
+            </form>
+
+            <!-- Signup Form (Hidden initially) -->
+            <form id="signupForm" action="/user/signup" method="post" style="display:none;">
+              <div class="mb-3">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-control" name="name" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" name="email" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" name="password" required>
+              </div>
+              <div class="d-grid gap-2">
+                <input type="submit" value="Sign Up" class="btn btn-success">
+                <button type="button" id="showLogin" class="btn btn-secondary">Back to Login</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Column (Logo Image) -->
+          <div class="col-md-6 text-center">
+            <img src="https://media-exp1.licdn.com/dms/image/C4E0BAQEai0bGlvCbyQ/company-logo_200_200/0/1593196412136?e=2147483647&v=beta&t=-3g7Rj8nJUPh2ZFjFLnopcr0BYueVf5u6wAqxu-177g" 
+                 alt="Logo" 
+                 class="img-fluid" 
+                 style="max-height: 250px;">
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Switch to Signup
+  document.getElementById("showSignup").addEventListener("click", function() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("signupForm").style.display = "block";
+    document.getElementById("form-title").innerHTML = "<h1>Signup Form</h1>";
+  });
+
+  // Switch back to Login
+  document.getElementById("showLogin").addEventListener("click", function() {
+    document.getElementById("signupForm").style.display = "none";
+    document.getElementById("loginForm").style.display = "block";
+    document.getElementById("form-title").innerHTML = "<h1>Login Form</h1>";
+  });
+</script>
+
+<%- include('./base/footer.ejs')%>
